@@ -67,6 +67,7 @@ Printer not started. Port 8331 is taken by another program. Try: spark-os up --p
 | [Glow](https://github.com/sparkoslab/spark-gridfinity-glow) | Gridfinity drawers that light up from behind, in any size, for your 3D printer | **Live.** Checked by computer and in a slicer, not printed yet |
 | [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
 | [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
+| [AMS Stacker](https://github.com/sparkoslab/spark-ams-stacker) | A printed frame that holds two AMS 2 Pro units over a Bambu Lab P2S, with nothing resting on the glass | **Build it.** Checked by computer and in a slicer, not printed yet |
 
 For the two you build, `spark-os install` downloads the files and guide. There is nothing to start.
 

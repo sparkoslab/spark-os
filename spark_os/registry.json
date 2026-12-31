@@ -66,6 +66,9 @@
      "note": "v1.0 is built and in use. The v1.1 files here haven't been printed yet."},
     {"id": "spark-dual-rack", "name": "Dual Rack", "kind": "build", "status": "live", "size_mb": 24,
      "about": "A printed tower for two small AI computers, with fan and light control.",
-     "note": "No screws, no glue. Needs a printer with a 10 in (256 mm) bed."}
+     "note": "No screws, no glue. Needs a printer with a 10 in (256 mm) bed."},
+    {"id": "spark-ams-stacker", "name": "AMS Stacker", "kind": "build", "status": "live", "size_mb": 3,
+     "about": "A printed frame that holds two AMS 2 Pro units over a Bambu Lab printer, with nothing resting on the glass.",
+     "note": "Checked by computer and in a slicer, not printed yet. Files for the P2S; for a P1S or X1C you measure your lid first."}
   ]
 }

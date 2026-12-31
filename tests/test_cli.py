@@ -61,14 +61,14 @@ class Cli(HomeCase):
             self.assertIn("line 2", r.stderr)
 
     def test_install_all_then_up_status_down(self):
-        apps = ("spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-home", "spark-room", "spark-voice", "spark-cortex", "spark-remote", "sparks-eye", "spark-stream", "spark-vpn", "spark-switch", "spark-gridfinity-glow", "spark-orb-v1", "spark-dual-rack")
+        apps = ("spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-home", "spark-room", "spark-voice", "spark-cortex", "spark-remote", "sparks-eye", "spark-stream", "spark-vpn", "spark-switch", "spark-gridfinity-glow", "spark-orb-v1", "spark-dual-rack", "spark-ams-stacker")
         self.pretend_apps(*apps)
         r = self.cli("install", "all")
-        self.assertEqual((r.returncode, r.stdout.count("installed.")), (0, 17), r.stdout)
+        self.assertEqual((r.returncode, r.stdout.count("installed.")), (0, 18), r.stdout)
         self.assertNotIn("Not out yet", r.stdout)
         port, ports = a_port(), {a: a_port() for a in apps[:15]}
         p = self.begin("up", "--demo", "--port", str(port), *(x for a, n in ports.items() for x in ("--port", "%s=%d" % (a, n))), port=port)
-        wait(lambda: [self.state(port)[a] for a in apps] == ["running"] * 15 + ["files"] * 2)
+        wait(lambda: [self.state(port)[a] for a in apps] == ["running"] * 15 + ["files"] * 3)
         self.assertIn("already running", self.cli("up").stderr)
         out = self.cli("status").stdout
         self.assertEqual(out.count(" running "), 15, out)
