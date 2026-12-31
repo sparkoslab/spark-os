@@ -17,7 +17,7 @@ class Registry(unittest.TestCase):
     def test_every_entry_is_complete(self):
         base, apps = suite.registry()
         self.assertEqual(base, "https://github.com/sparkoslab/")
-        self.assertEqual(set(apps), {"spark-home", "spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-voice", "spark-room", "spark-orb-v1", "spark-dual-rack"})
+        self.assertEqual(set(apps), {"spark-home", "spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-voice", "spark-cortex", "spark-room", "spark-orb-v1", "spark-dual-rack"})
         live = [m for m in apps.values() if m["status"] == "live" and m["kind"] == "app"]
         self.assertEqual(len({m["port"] for m in live} | {cfg.DEFAULTS["shell"]["port"]}), len(live) + 1, "two apps want the same port")
         for m in apps.values():
@@ -62,6 +62,9 @@ class Apps(HomeCase):
         make_repo(self.source / "spark-printer", {"new.txt": "x"})
         self.assertTrue(s.install(m, update=True))
         self.assertTrue((s.dir(m) / "new.txt").exists())
+        later = s.get("spark-voice")
+        later.info = {**later.info, "status": "upcoming"}
+        self.assertEqual(s.state(later), "upcoming")
         for name, said in (("spark-voice", "isn't out yet"), ("spark-gps", "git said")):
             with self.assertRaises(suite.Problem) as e:
                 s.install(s.get(name))

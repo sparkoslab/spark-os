@@ -47,7 +47,7 @@ class PageCase(HomeCase):
 class Api(PageCase):
     def test_state_and_page(self):
         code, s = self.ask("GET", "/api/state")
-        self.assertEqual((code, s["sandbox"], s["first_run"], len(s["apps"]), s["net"]["downloads"]), (200, True, True, 10, 0))
+        self.assertEqual((code, s["sandbox"], s["first_run"], len(s["apps"]), s["net"]["downloads"]), (200, True, True, 11, 0))
         for path in ("/", "/app.js", "/shell.css", "/glass.css", "/icon.svg", "/shots/spark-gps.jpg"):
             self.assertEqual(self.ask("GET", path)[0], 200, path)
         self.assertIn("default-src 'self'", self.headers["Content-Security-Policy"])
@@ -63,6 +63,8 @@ class Api(PageCase):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 
     def test_bad_requests_get_an_answer(self):
+        later = self.s.get("spark-voice")
+        later.info = {**later.info, "status": "upcoming"}
         for path, body, code in (("/api/app", "nope", 400), ("/api/app", "[]", 400), ("/api/app", {"id": "x", "do": "start"}, 400), ("/api/app", {"id": "spark-gps", "do": "explode"}, 400), ("/api/app", {"id": [], "do": "start"}, 400), ("/api/setup", {"card": {}}, 400),
                                  ("/api/app", {"id": "spark-voice", "do": "install"}, 409), ("/api/app", {"id": "spark-orders", "do": "start"}, 409), ("/api/setup", {"card": "x"}, 400), ("/api/setup", {"card": "ai", "values": 5}, 400),
                                  ("/api/nothing", {}, 404), ("/api/app", "x" * 200_000, 413)):

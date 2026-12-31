@@ -1,6 +1,6 @@
 # Spark OS
 
-One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights and your AI agents. It all runs on your own computer. No account, no cloud, no monthly fee.
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
 
@@ -57,9 +57,10 @@ Printer not started. Port 8331 is taken by another program. Try: spark-os up --p
 | [Auto](https://github.com/sparkoslab/spark-auto) | Your car in 3D, trouble codes, repair chat | **Live.** Scanner not tried on a real car |
 | [Home](https://github.com/sparkoslab/spark-home) | Lights, plugs, cameras, climate, wall dashboard | **Live.** Not tried on a real bulb or plug |
 | [Room](https://github.com/sparkoslab/spark-room) | Your AI agents on one board, and a Keeper that watches your apps | **Live.** Tested with pretend models, not a real one |
+| [Voice](https://github.com/sparkoslab/spark-voice) | Talk to your own AI model, and cut in at any time | **Live.** Not tried with a person at a real microphone |
+| [Cortex](https://github.com/sparkoslab/spark-cortex) | One memory for every AI model: notes and conversations as plain files | **Live.** Tried with one real model |
 | [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
 | [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
-| Voice | Talk to your house | Coming later |
 
 For the two you build, `spark-os install` downloads the files and guide. There is nothing to start.
 
@@ -71,7 +72,7 @@ Everything is optional. An app you haven't connected shows made-up data.
 
 | Thing | What you need |
 |---|---|
-| **AI model** | Ollama, LM Studio, llama.cpp or vLLM, on this computer or another one at home. Auto's repair chat uses this one. Room finds models itself, on its own Setup page. |
+| **AI model** | Ollama, LM Studio, llama.cpp or vLLM, on this computer or another one at home. Auto's repair chat uses this one. Room, Voice and Cortex find models themselves, on their own Setup pages. |
 | **3D printer** | A Bambu Lab printer with **LAN Only** and **Developer Mode** on. Its address, serial number and access code are on its screen. |
 | **Cameras** | A [Frigate](https://frigate.video) server. For one with a login, or cameras without Frigate, see the Cams guide. |
 | **Mailbox** | IMAP and an app password. Gmail, Yahoo, iCloud and Fastmail work. Outlook.com doesn't. |
@@ -98,6 +99,8 @@ Everything is optional. An app you haven't connected shows made-up data.
                       │  Auto     :8321 ───────────────────┼──▶ car scanner, AI model
                       │  Home     :8335 ───────────────────┼──▶ lights, plugs, devices
                       │  Room     :8337 ───────────────────┼──▶ AI models
+                      │  Voice    :8336 ───────────────────┼──▶ speech and AI models
+                      │  Cortex   :8338 ───────────────────┼──▶ AI models
                       └────────────────────────────────────┘
 ```
 
@@ -114,7 +117,7 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 
 ## How far it is tested
 
-- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the seven real apps with their demo data, a killed app coming back, and `down` after a hard kill.
+- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the nine real apps with their demo data, a killed app coming back, and `down` after a hard kill.
 - On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
 - Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
 - The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox, car, light or AI model on the other end.
