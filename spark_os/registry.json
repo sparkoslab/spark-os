@@ -21,17 +21,21 @@
      "about": "Your car in 3D, its trouble codes, and a repair chat with your own AI model.",
      "entry": "server.py", "setup": "car",
      "note": "Ships with a made-up truck. The scanner code hasn't met a real car yet.", "talks_to": "your scanner and your own AI model"},
+    {"id": "spark-home", "name": "Home", "kind": "app", "status": "live", "port": 8335, "size_mb": 2,
+     "about": "Lights, plugs, cameras and climate on one page, plus a wall dashboard you arrange.",
+     "package": "spark_home", "entry": "spark_home/__main__.py", "demo_flag": "--demo", "own_setup": true, "setup": "home",
+     "note": "Not tried on a real bulb or plug yet. Thermostats need a small program of your own.", "talks_to": "your devices"},
+    {"id": "spark-room", "name": "Room", "kind": "app", "status": "live", "port": 8337, "size_mb": 2,
+     "about": "Your AI agents on one shared board. Nothing runs while one of them objects. The Keeper watches your apps.",
+     "package": "spark_room", "entry": "spark_room/__main__.py", "demo_flag": "--demo", "own_setup": true, "setup": "",
+     "note": "Tested with pretend models, not a real one yet. The Keeper only looks.", "talks_to": "your own AI models"},
     {"id": "spark-orb-v1", "name": "Glass Orb V1", "kind": "build", "status": "live", "size_mb": 109,
      "about": "A glass orb that shows space, the time and your home. Print it, build it, flash it.",
      "note": "v1.0 is built and in use. The v1.1 files here haven't been printed yet."},
     {"id": "spark-dual-rack", "name": "Dual Rack", "kind": "build", "status": "live", "size_mb": 24,
      "about": "A printed tower for two small AI computers, with fan and light control.",
      "note": "No screws, no glue. Needs a printer with a 10 in (256 mm) bed."},
-    {"id": "spark-home", "name": "Home", "kind": "app", "status": "upcoming",
-     "about": "Lights, plugs and climate at home, plus a wall dashboard.", "note": ""},
     {"id": "spark-voice", "name": "Voice", "kind": "app", "status": "upcoming",
-     "about": "Talk to your house. Speech stays on your own computer.", "note": ""},
-    {"id": "spark-room", "name": "Room", "kind": "app", "status": "upcoming",
-     "about": "One room, one screen: what's on, who's at the door, what's next.", "note": ""}
+     "about": "Talk to your house. Speech stays on your own computer.", "note": ""}
   ]
 }

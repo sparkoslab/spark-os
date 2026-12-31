@@ -1,6 +1,6 @@
 # Spark OS
 
-One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps and your car. It all runs on your own computer. No account, no cloud, no monthly fee.
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights and your AI agents. It all runs on your own computer. No account, no cloud, no monthly fee.
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
 
@@ -55,11 +55,11 @@ Printer not started. Port 8331 is taken by another program. Try: spark-os up --p
 | [Orders](https://github.com/sparkoslab/spark-orders) | Orders and deliveries, read from your own mailbox | **Live** |
 | [GPS](https://github.com/sparkoslab/spark-gps) | Maps and directions with nothing looked up online | **Live.** Two demo cities. Not road-tested |
 | [Auto](https://github.com/sparkoslab/spark-auto) | Your car in 3D, trouble codes, repair chat | **Live.** Scanner not tried on a real car |
+| [Home](https://github.com/sparkoslab/spark-home) | Lights, plugs, cameras, climate, wall dashboard | **Live.** Not tried on a real bulb or plug |
+| [Room](https://github.com/sparkoslab/spark-room) | Your AI agents on one board, and a Keeper that watches your apps | **Live.** Tested with pretend models, not a real one |
 | [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
 | [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
-| Home | Lights, plugs, climate, wall dashboard | Coming later |
 | Voice | Talk to your house | Coming later |
-| Room | One room, one screen | Coming later |
 
 For the two you build, `spark-os install` downloads the files and guide. There is nothing to start.
 
@@ -71,12 +71,12 @@ Everything is optional. An app you haven't connected shows made-up data.
 
 | Thing | What you need |
 |---|---|
-| **AI model** | Ollama, LM Studio, llama.cpp or vLLM, on this computer or another one at home. Only Auto's repair chat uses it. |
+| **AI model** | Ollama, LM Studio, llama.cpp or vLLM, on this computer or another one at home. Auto's repair chat uses this one. Room finds models itself, on its own Setup page. |
 | **3D printer** | A Bambu Lab printer with **LAN Only** and **Developer Mode** on. Its address, serial number and access code are on its screen. |
 | **Cameras** | A [Frigate](https://frigate.video) server. For one with a login, or cameras without Frigate, see the Cams guide. |
 | **Mailbox** | IMAP and an app password. Gmail, Yahoo, iCloud and Fastmail work. Outlook.com doesn't. |
 | **Car scanner** | A Bluetooth LE ELM327 adapter pairs inside Auto. A USB one goes in Setup and also needs `pip install pyserial`. |
-| **Lights and plugs** | Not yet. This comes with Home. |
+| **Lights and plugs** | Open Home and press Setup. Tapo and Kasa need one free package: its guide shows how. |
 
 **What computer?** The apps are light: any Mac or Linux computer with 8 GB of memory will do. AI models are the heavy part. They run well on Apple Silicon and NVIDIA cards, and slowly on anything else. `spark-os doctor` tells you which you have.
 
@@ -96,6 +96,8 @@ Everything is optional. An app you haven't connected shows made-up data.
                       │  Orders   :8333 ───────────────────┼──▶ your mail server (internet)
                       │  GPS      :8332                    │
                       │  Auto     :8321 ───────────────────┼──▶ car scanner, AI model
+                      │  Home     :8335 ───────────────────┼──▶ lights, plugs, devices
+                      │  Room     :8337 ───────────────────┼──▶ AI models
                       └────────────────────────────────────┘
 ```
 
@@ -112,10 +114,10 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 
 ## How far it is tested
 
-- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the five real apps with their demo data, a killed app coming back, and `down` after a hard kill.
+- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the seven real apps with their demo data, a killed app coming back, and `down` after a hard kill.
 - On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
 - Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
-- The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox or car on the other end.
+- The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox, car, light or AI model on the other end.
 - It doesn't start by itself after a reboot.
 
 ```bash

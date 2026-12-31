@@ -8,7 +8,7 @@ import unittest
 
 from helpers import ROOT, Answers, HomeCase, a_port, wait
 from spark_os import config as cfg
-from spark_os import net
+from spark_os import net, suite
 
 
 class Cli(HomeCase):
@@ -61,18 +61,18 @@ class Cli(HomeCase):
             self.assertIn("line 2", r.stderr)
 
     def test_install_all_then_up_status_down(self):
-        apps = ("spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-orb-v1", "spark-dual-rack")
+        apps = ("spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-home", "spark-room", "spark-orb-v1", "spark-dual-rack")
         self.pretend_apps(*apps)
         r = self.cli("install", "all")
-        self.assertEqual((r.returncode, r.stdout.count("installed.")), (0, 7), r.stdout)
-        self.assertIn("Not out yet: Home, Voice, Room.", r.stdout)
+        self.assertEqual((r.returncode, r.stdout.count("installed.")), (0, 9), r.stdout)
+        self.assertIn("Not out yet: Voice.", r.stdout)
         self.assertEqual(self.cli("install", "spark-voice").returncode, 1)
-        port, ports = a_port(), {a: a_port() for a in apps[:5]}
+        port, ports = a_port(), {a: a_port() for a in apps[:7]}
         p = self.begin("up", "--demo", "--port", str(port), *(x for a, n in ports.items() for x in ("--port", "%s=%d" % (a, n))), port=port)
-        wait(lambda: [self.state(port)[a] for a in apps] == ["running"] * 5 + ["files"] * 2)
+        wait(lambda: [self.state(port)[a] for a in apps] == ["running"] * 7 + ["files"] * 2)
         self.assertIn("already running", self.cli("up").stderr)
         out = self.cli("status").stdout
-        self.assertEqual(out.count(" running "), 5, out)
+        self.assertEqual(out.count(" running "), 7, out)
         self.assertEqual(json.loads(self.cli("status", "--json").stdout)["port"], port)
         self.assertEqual(self.cli("down").stdout, "Stopped.\n")
         self.assertEqual(p.wait(10), 0)
@@ -104,7 +104,8 @@ class Cli(HomeCase):
         port = a_port()
         self.setenv("TMPDIR", str(self.tmp))
         p = self.begin("serve", "--demo", "--port", str(port), port=port)
-        wait(lambda: list(self.state(port).values()).count("running") == 4)
+        apps = [m for m in suite.registry()[1].values() if m["status"] == "live" and m["kind"] == "app"]
+        wait(lambda: list(self.state(port).values()).count("running") == len(apps) - 1)          # the last one is left for you to install
         p.send_signal(signal.SIGINT)
         self.assertEqual(p.wait(20), 0)
         self.assertEqual(list(self.tmp.glob("spark-os-demo-*")), [])

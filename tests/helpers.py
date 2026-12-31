@@ -72,9 +72,10 @@ class HomeCase(unittest.TestCase):
 
     def pretend_apps(self, *names):
         """Local repos the installer can clone. The real registry says where each one's program is."""
+        info = {m["id"]: m for m in json.loads((ROOT / "spark_os" / "registry.json").read_text())["modules"]}
         self.source = self.tmp / "source"
         for name in names:
-            make_repo(self.source / name, {("app/" if name == "spark-security-cams" else "") + "server.py": APP})
+            make_repo(self.source / name, {info[name].get("dir", ".") + "/" + info[name].get("entry", "server.py"): APP})
         self.setenv("SPARK_OS_SOURCE", str(self.source) + "/")
 
     def cli(self, *args, **more):
