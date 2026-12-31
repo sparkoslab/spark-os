@@ -1,6 +1,6 @@
 # Spark OS
 
-One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, a way into your home from outside, drawers that glow, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, a way into your home from outside, drawers that glow and labels for them, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
 
@@ -65,11 +65,12 @@ Printer not started. Port 8331 is taken by another program. Try: spark-os up --p
 | [VPN](https://github.com/sparkoslab/spark-vpn) | A private WireGuard tunnel into your own home, with nobody in between | **Live.** It makes the settings and checks them; you start the tunnel. No real tunnel has been tried with it yet |
 | [Switch](https://github.com/sparkoslab/spark-switch) | One address for your own AI models, whichever is loaded and wherever it runs | **Live.** Answered through one real model. Switching not tried with a real Ollama, vLLM or llama.cpp |
 | [Glow](https://github.com/sparkoslab/spark-gridfinity-glow) | Gridfinity drawers that light up from behind, in any size, for your 3D printer | **Live.** Checked by computer and in a slicer, not printed yet |
+| [Labels](https://github.com/sparkoslab/spark-labels) | Two-color drawer labels for your 3D printer, from typed, pasted or spoken words | **Live.** Checked by computer and in a slicer, not printed yet. Not tried with a real voice |
 | [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
 | [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
 | [AMS Stacker](https://github.com/sparkoslab/spark-ams-stacker) | A printed frame that holds two AMS 2 Pro units over a Bambu Lab P2S, with nothing resting on the glass | **Build it.** Checked by computer and in a slicer, not printed yet |
 
-For the two you build, `spark-os install` downloads the files and guide. There is nothing to start.
+For the three you build, `spark-os install` downloads the files and guide. There is nothing to start.
 
 ## What you can connect
 
@@ -114,6 +115,7 @@ Everything is optional. An app you haven't connected shows made-up data.
                       │  VPN      :8342 ───────────────────┼──▶ router, DNS, a name service you add (internet, none at first)
                       │  Switch   :8343 ───────────────────┼──▶ AI models
                       │  Glow     :8344                    │
+                      │  Labels   :8345 ───────────────────┼──▶ your own speech program, if you have one
                       └────────────────────────────────────┘
 ```
 
@@ -124,13 +126,13 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 ## Privacy
 
 - **0 external cloud calls** is a rule in the code, not a promise: every connection Spark OS makes goes through [`net.py`](spark_os/net.py), which refuses internet addresses. The one exception is git, which gets apps from GitHub when you press Install.
-- That covers Spark OS itself. **Orders** has to reach your mail server. **Eye** asks public weather, earthquake, aircraft and map services, but only the ones you switch on in its Setup. **Stream** asks only the addons you add. **VPN** asks only a name service you add. **Glow** gets its 3D engine from PyPI, once, if you press the button for it. Every app's card says who it talks to.
+- That covers Spark OS itself. **Orders** has to reach your mail server. **Eye** asks public weather, earthquake, aircraft and map services, but only the ones you switch on in its Setup. **Stream** asks only the addons you add. **VPN** asks only a name service you add. **Glow** and **Labels** get their 3D engine from PyPI, once, if you press the button for it. Every app's card says who it talks to.
 - The page answers only on this computer. It can't be opened from your phone yet. Some apps can be, on their own: see their guides.
 - Your settings, passwords included, are in `~/.spark-os/config.yaml` as plain text that only your user account can read. The page never shows a saved password. To keep the mail password out of the file, set `password_env` there.
 
 ## How far it is tested
 
-- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the fifteen real apps with their demo data, a killed app coming back, and `down` after a hard kill.
+- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the sixteen real apps with their demo data, a killed app coming back, and `down` after a hard kill.
 - On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
 - Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
 - The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox, car, light or AI model on the other end.
