@@ -24,7 +24,7 @@ let S = null, health = null, tab = "apps", step = 0, asked = false;
 const busy = new Set();
 const PILL = { running: ["ok", "Running"], starting: ["warn", "Starting"], installing: ["warn", "Installing"], stopped: ["plain", "Stopped"], available: ["plain", "Not installed"], files: ["", "Downloaded"],
   port: ["bad", "Port is taken"], failed: ["bad", "Keeps stopping"], upcoming: ["plain", "Coming later"] };
-const SHOTS = ["spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-home", "spark-room", "spark-voice", "spark-cortex", "spark-orb-v1", "spark-dual-rack"];
+const SHOTS = ["spark-security-cams", "spark-printer", "spark-orders", "spark-gps", "spark-auto", "spark-home", "spark-room", "spark-voice", "spark-cortex", "spark-remote", "spark-orb-v1", "spark-dual-rack"];
 
 function took(state) { S = state; draw(); }
 async function act(id, what) {

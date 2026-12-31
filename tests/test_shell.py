@@ -47,7 +47,7 @@ class PageCase(HomeCase):
 class Api(PageCase):
     def test_state_and_page(self):
         code, s = self.ask("GET", "/api/state")
-        self.assertEqual((code, s["sandbox"], s["first_run"], len(s["apps"]), s["net"]["downloads"]), (200, True, True, 11, 0))
+        self.assertEqual((code, s["sandbox"], s["first_run"], len(s["apps"]), s["net"]["downloads"]), (200, True, True, 12, 0))
         for path in ("/", "/app.js", "/shell.css", "/glass.css", "/icon.svg", "/shots/spark-gps.jpg"):
             self.assertEqual(self.ask("GET", path)[0], 200, path)
         self.assertIn("default-src 'self'", self.headers["Content-Security-Policy"])
