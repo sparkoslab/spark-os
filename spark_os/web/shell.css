@@ -1,0 +1,46 @@
+body { min-height: 100%; height: auto; max-width: 1240px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px 60px; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+header h1 { font-size: 27px; letter-spacing: -.03em; }
+header .pill { min-height: 0; }
+#cloudbox, #banner { padding: 15px 18px; margin-bottom: 18px; color: var(--dim); }
+#cloudbox p + p { margin-top: 6px; }
+#cloudbox b, #banner b { color: var(--txt); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; overflow: hidden; }
+.card .pic { height: 172px; background: #05090c center top / cover; border-radius: var(--r) var(--r) 0 0; position: relative; display: block; overflow: hidden; }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; opacity: .9; }
+.card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.75)); }
+.card .in { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.card h2 { font-size: 18.5px; letter-spacing: -.02em; }
+.card .small { font-size: 13px; color: var(--faint); }
+.card .say { font-size: 13.5px; color: #ffe2a8; overflow-wrap: anywhere; }
+.card .acts { display: flex; gap: 9px; flex-wrap: wrap; margin-top: auto; padding-top: 5px; }
+.soon { opacity: .72; }
+
+.setup { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
+form.glass { padding: 17px 18px 18px; display: grid; gap: 12px; }
+form h2 { font-size: 17.5px; }
+form label { display: grid; gap: 5px; font-size: 13px; color: var(--dim); }
+form .result { font-size: 14px; } form .result.good { color: var(--ok); } form .result.bad { color: #ffc4bc; }
+
+.list { padding: 6px 18px; }
+.list > div { display: grid; grid-template-columns: 74px 180px 1fr; gap: 12px; align-items: center; padding: 12px 0; }
+.list > div + div { border-top: 1px solid var(--line); }
+.list .pill { justify-content: center; }
+.list b { font-weight: 600; } .list span:last-child { color: var(--dim); overflow-wrap: anywhere; }
+.top { display: flex; align-items: center; gap: 12px; margin: 0 2px 14px; } .top h2 { font-size: 19px; }
+
+dialog { width: min(760px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); overflow: auto; padding: 26px; border: 0; color: var(--txt); margin: auto; }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+dialog h2 { font-size: 24px; letter-spacing: -.03em; margin-bottom: 6px; }
+dialog .steps { display: flex; gap: 6px; margin-bottom: 20px; } dialog .steps i { flex: 1; height: 4px; border-radius: 9px; background: rgba(205,238,255,.14); } dialog .steps i.on { background: var(--bar); }
+dialog .body { margin: 18px 0 22px; } dialog .foot { display: flex; gap: 10px; justify-content: flex-end; } dialog .foot button:first-child { margin-right: auto; }
+dialog .list { padding: 2px 16px; } dialog .list > div { grid-template-columns: 66px 150px 1fr; padding: 9px 0; font-size: 14px; }
+dialog .setup { grid-template-columns: 1fr; }
+.pick { display: flex; align-items: center; gap: 13px; padding: 12px 0; } .pick + .pick { border-top: 1px solid var(--line); }
+@media (max-width: 640px) {
+  body { padding-inline: 14px; } header h1 { font-size: 23px; } #tabs { width: 100%; }
+  .list > div, dialog .list > div { grid-template-columns: 66px 1fr; } .list span:last-child { grid-column: 1 / -1; }
+  dialog { padding: 20px 17px; }
+}

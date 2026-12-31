@@ -1,0 +1,137 @@
+# Spark OS
+
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps and your car. It all runs on your own computer. No account, no cloud, no monthly fee.
+
+![The Spark OS page with its apps](docs/desktop.jpg)
+
+## Try it in 60 seconds
+
+Nothing to connect, nothing downloaded but this repo. You need a Mac or Linux computer with Python 3.9 or newer, and git.
+
+```bash
+git clone https://github.com/sparkoslab/spark-os
+cd spark-os
+python3 -m spark_os serve --demo
+```
+
+Open <http://localhost:8330>. The apps in this demo are stand-ins, so you can press every button. Ctrl-C and it is all gone.
+
+## Install it
+
+```bash
+./install.sh                 # checks your computer and adds the spark-os command
+spark-os install all         # downloads the real apps, about 200 MB
+spark-os up --demo           # starts them with made-up data
+```
+
+Then leave out `--demo`, open **Setup** and connect what you have. The installer never asks for your password (no `sudo`). It adds one folder, `~/.spark-os`, and one command, `~/.local/bin/spark-os`.
+
+## The commands
+
+| Command | What it does |
+|---|---|
+| `spark-os doctor` | Looks at your computer: system, memory, graphics, git, Docker, and AI engines that are running. Says what is missing and how to fix it. |
+| `spark-os init` | Asks a few questions and writes your settings. `--defaults` asks nothing, `--demo` turns on made-up data. |
+| `spark-os install APP` | Downloads an app, or `all`. `--update` brings it up to date. |
+| `spark-os up` | Starts the page and every installed app, and brings an app back if it crashes or hangs. |
+| `spark-os serve` | Starts only the page. You start apps from there. |
+| `spark-os status` | What is installed and what is running. |
+| `spark-os down` | Stops everything. |
+
+**A port is taken?** You get one line that names it and a command that works:
+
+```
+Printer not started. Port 8331 is taken by another program. Try: spark-os up --port spark-printer=18331
+```
+
+`--port 18330` moves the page itself. To make a change stay, put it under `ports:` in your settings.
+
+## What's in it
+
+| | What it does | State |
+|---|---|---|
+| [Cams](https://github.com/sparkoslab/spark-security-cams) | Every camera on one page, with alerts from Frigate | **Live.** Not tried on a real phone |
+| [Printer](https://github.com/sparkoslab/spark-printer) | Watch and steer a Bambu Lab printer without the cloud | **Live.** Tested with a pretend printer, not a live one |
+| [Orders](https://github.com/sparkoslab/spark-orders) | Orders and deliveries, read from your own mailbox | **Live** |
+| [GPS](https://github.com/sparkoslab/spark-gps) | Maps and directions with nothing looked up online | **Live.** Two demo cities. Not road-tested |
+| [Auto](https://github.com/sparkoslab/spark-auto) | Your car in 3D, trouble codes, repair chat | **Live.** Scanner not tried on a real car |
+| [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
+| [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
+| Home | Lights, plugs, climate, wall dashboard | Coming later |
+| Voice | Talk to your house | Coming later |
+| Room | One room, one screen | Coming later |
+
+For the two you build, `spark-os install` downloads the files and guide. There is nothing to start.
+
+## What you can connect
+
+![The setup page](docs/setup.jpg)
+
+Everything is optional. An app you haven't connected shows made-up data.
+
+| Thing | What you need |
+|---|---|
+| **AI model** | Ollama, LM Studio, llama.cpp or vLLM, on this computer or another one at home. Only Auto's repair chat uses it. |
+| **3D printer** | A Bambu Lab printer with **LAN Only** and **Developer Mode** on. Its address, serial number and access code are on its screen. |
+| **Cameras** | A [Frigate](https://frigate.video) server. For one with a login, or cameras without Frigate, see the Cams guide. |
+| **Mailbox** | IMAP and an app password. Gmail, Yahoo, iCloud and Fastmail work. Outlook.com doesn't. |
+| **Car scanner** | A Bluetooth LE ELM327 adapter pairs inside Auto. A USB one goes in Setup and also needs `pip install pyserial`. |
+| **Lights and plugs** | Not yet. This comes with Home. |
+
+**What computer?** The apps are light: any Mac or Linux computer with 8 GB of memory will do. AI models are the heavy part. They run well on Apple Silicon and NVIDIA cards, and slowly on anything else. `spark-os doctor` tells you which you have.
+
+## How it works
+
+```
+   your browser                     your computer                              your home
+ ┌──────────────┐     ┌────────────────────────────────────┐
+ │ Spark OS page│────▶│ spark-os        localhost:8330     │
+ └──────┬───────┘     │  ├ settings     ~/.spark-os        │
+        │             │  ├ doctor       checks             │
+        │ Open        │  └ watchdog     starts, restarts   │
+        │             │       │                            │
+        │             │       ▼  one program per app       │
+        └────────────▶│  Cams     :8334 ───────────────────┼──▶ cameras, Frigate
+                      │  Printer  :8331 ───────────────────┼──▶ 3D printer
+                      │  Orders   :8333 ───────────────────┼──▶ your mail server (internet)
+                      │  GPS      :8332                    │
+                      │  Auto     :8321 ───────────────────┼──▶ car scanner, AI model
+                      └────────────────────────────────────┘
+```
+
+Each app is its own repo and also works without Spark OS. [`registry.json`](spark_os/registry.json) lists them. Spark OS downloads an app with git, hands it your settings as its `config.json`, starts it, and looks every two seconds if it still answers. A `config.json` you wrote yourself is never touched. If an app stops six times in five minutes it stays off, and its card shows its last words. Logs are in `~/.spark-os/logs`.
+
+It is plain Python and plain JavaScript, with nothing to install and no build step.
+
+## Privacy
+
+- **0 external cloud calls** is a rule in the code, not a promise: every connection Spark OS makes goes through [`net.py`](spark_os/net.py), which refuses internet addresses. The one exception is git, which gets apps from GitHub when you press Install.
+- That covers Spark OS itself. **Orders** has to reach your mail server. Every app's card says who it talks to.
+- The page answers only on this computer. It can't be opened from your phone yet. Some apps can be, on their own: see their guides.
+- Your settings, passwords included, are in `~/.spark-os/config.yaml` as plain text that only your user account can read. The page never shows a saved password. To keep the mail password out of the file, set `password_env` there.
+
+## How far it is tested
+
+- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the five real apps with their demo data, a killed app coming back, and `down` after a hard kill.
+- On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
+- Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
+- The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox or car on the other end.
+- It doesn't start by itself after a reboot.
+
+```bash
+python3 -m unittest discover tests
+```
+
+The browser test also needs `pip install playwright` and `playwright install chromium`; without them it is skipped.
+
+## The privacy gate
+
+[`scripts/privacy_gate.py`](scripts/privacy_gate.py) looks for personal things in a repo before you publish it: home addresses, emails, keys, network names, data hidden in pictures. It reads every file and everything ever committed. It works on any git repo:
+
+```bash
+python3 scripts/privacy_gate.py ~/my-project --words ~/my-private-words.txt
+```
+
+## License
+
+MIT, Copyright 2026 Spark OS Lab. Not made by or connected with Bambu Lab, Frigate or NVIDIA.
