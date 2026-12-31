@@ -1,6 +1,6 @@
 # Spark OS
 
-One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
 
@@ -61,6 +61,7 @@ Printer not started. Port 8331 is taken by another program. Try: spark-os up --p
 | [Cortex](https://github.com/sparkoslab/spark-cortex) | One memory for every AI model: notes and conversations as plain files | **Live.** Tried with one real model |
 | [Remote](https://github.com/sparkoslab/spark-remote) | Your phone as a trackpad, keyboard and media remote | **Live.** Started from Spark OS it moves a practice screen; [its guide](https://github.com/sparkoslab/spark-remote#use-it-on-your-real-computer) shows how to control the real computer. Not tried on a real phone or Mac |
 | [Eye](https://github.com/sparkoslab/sparks-eye) | Weather alerts, earthquakes, aircraft, ships, cameras and services on one map | **Live.** Not a warning system. Public feeds are off until you switch them on. Not tried on a real aircraft or ship receiver |
+| [Stream](https://github.com/sparkoslab/spark-stream) | A home theater for your own films, shows and music, with recommendations that stay at home | **Live.** Web page only: no TV apps yet. Not tried on a real TV, phone or network drive |
 | [Glass Orb V1](https://github.com/sparkoslab/spark-orb-v1) | A glass orb you print and build | **Build it.** v1.0 is in use; the v1.1 files aren't printed yet |
 | [Dual Rack](https://github.com/sparkoslab/spark-dual-rack) | A printed tower for two small AI computers | **Build it** |
 
@@ -105,6 +106,7 @@ Everything is optional. An app you haven't connected shows made-up data.
                       │  Cortex   :8338 ───────────────────┼──▶ AI models
                       │  Remote   :8339                    │
                       │  Eye      :8340 ───────────────────┼──▶ receivers, Frigate, public feeds (internet, off at first)
+                      │  Stream   :8341 ───────────────────┼──▶ your folders, addons you add (internet, none at first)
                       └────────────────────────────────────┘
 ```
 
@@ -115,13 +117,13 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 ## Privacy
 
 - **0 external cloud calls** is a rule in the code, not a promise: every connection Spark OS makes goes through [`net.py`](spark_os/net.py), which refuses internet addresses. The one exception is git, which gets apps from GitHub when you press Install.
-- That covers Spark OS itself. **Orders** has to reach your mail server. **Eye** asks public weather, earthquake, aircraft and map services, but only the ones you switch on in its Setup. Every app's card says who it talks to.
+- That covers Spark OS itself. **Orders** has to reach your mail server. **Eye** asks public weather, earthquake, aircraft and map services, but only the ones you switch on in its Setup. **Stream** asks only the addons you add. Every app's card says who it talks to.
 - The page answers only on this computer. It can't be opened from your phone yet. Some apps can be, on their own: see their guides.
 - Your settings, passwords included, are in `~/.spark-os/config.yaml` as plain text that only your user account can read. The page never shows a saved password. To keep the mail password out of the file, set `password_env` there.
 
 ## How far it is tested
 
-- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the eleven real apps with their demo data, a killed app coming back, and `down` after a hard kill.
+- On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the twelve real apps with their demo data, a killed app coming back, and `down` after a hard kill.
 - On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
 - Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
 - The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox, car, light or AI model on the other end.
