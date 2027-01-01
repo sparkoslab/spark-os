@@ -47,5 +47,5 @@ say ""
 say ""
 case ":$PATH:" in *":$BIN_DIR:"*) S="spark-os" ;; *) S="$CMD"; say "$BIN_DIR isn't on your PATH, so use the full name of the command:" ;; esac
 say "  $S serve --demo     look around, nothing is downloaded"
-say "  $S install all      get the apps (about 200 MB)"
+say "  $S install all      get the apps (about 240 MB)"
 say "  $S up               start them"

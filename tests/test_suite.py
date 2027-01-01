@@ -13,6 +13,17 @@ from spark_os import net, suite
 PRINTER = {"host": "192.168.1.50", "serial": "01S00A000000000", "access_code": "12345678"}
 
 
+class Commands(HomeCase):
+    def test_a_command_line_is_found_without_ps(self):
+        p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)", "spark_os"])
+        self.addCleanup(lambda: (p.kill(), p.wait()))
+        self.assertIn("spark_os", wait(lambda: suite.command_of(p.pid)))
+        if sys.platform == "linux":
+            self.setenv("PATH", str(self.tmp))                    # a small Linux has no ps
+            self.assertIn("spark_os", suite.command_of(p.pid))
+        self.assertEqual(suite.command_of(2 ** 30), "")
+
+
 class Registry(unittest.TestCase):
     def test_every_entry_is_complete(self):
         base, apps = suite.registry()

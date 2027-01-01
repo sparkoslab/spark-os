@@ -16,15 +16,19 @@ python3 -m spark_os serve --demo
 
 Open <http://localhost:8330>. The apps in this demo are stand-ins, so you can press every button. Ctrl-C and it is all gone.
 
+> **Tried:** the demo, on a Mac (Python 3.9) and in a bare Linux container (Python 3.14), clicked through in Chromium and in WebKit, the engine Safari uses. **Not proven yet:** the real apps through Spark OS with a real printer, camera server, mailbox, car or light, a real phone, Windows.
+
 If you'd use it, a star helps other people find it. If something breaks, [open an issue](https://github.com/sparkoslab/spark-os/issues).
 
 ## Install it
 
 ```bash
-./install.sh                 # checks your computer and adds the spark-os command
-spark-os install all         # downloads the real apps, about 200 MB
-spark-os up --demo           # starts them with made-up data
+./install.sh                               # checks your computer and adds the spark-os command
+~/.local/bin/spark-os install all          # downloads the real apps, about 240 MB
+~/.local/bin/spark-os up --demo            # starts them with made-up data
 ```
+
+If `~/.local/bin` is on your PATH, `spark-os` alone is enough. The guides below write it that way.
 
 Then leave out `--demo`, open **Setup** and connect what you have. The installer never asks for your password (no `sudo`). It adds one folder, `~/.spark-os`, and one command, `~/.local/bin/spark-os`.
 
@@ -143,7 +147,7 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 ## How far it is tested
 
 - On a Mac with Apple Silicon and Python 3.9 and 3.14: everything, including the sixteen real apps with their demo data, a killed app coming back, and `down` after a hard kill.
-- On Linux: every test but the browser one, in a Debian 12 container with pretend apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10. We haven't run the real apps through it there.
+- On Linux: every test but the browser one, in a Debian 12 container with pretend apps. In a bare Debian 13 container with Python 3.14, `install all` and `up --demo` brought up all sixteen real apps. `doctor` also ran on an Ubuntu computer with an NVIDIA GB10.
 - Not tried: Windows, a Raspberry Pi, Safari and Firefox, or weeks of running.
 - The real apps read the settings Spark OS hands them and try to connect. We haven't yet had a real printer, Frigate server, mailbox, car, light or AI model on the other end.
 - It doesn't start by itself after a reboot.

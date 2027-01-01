@@ -97,7 +97,15 @@ class Cli(HomeCase):
             for cmd in (("up",), ("serve",), ("serve", "--demo")):
                 r = self.cli(*cmd, "--port", port)
                 self.assertEqual(r.returncode, 1)
-                self.assertRegex(r.stderr, r"\APort %s is taken by another program\. Try: spark-os %s --port \d+\n\Z" % (port, " ".join(cmd)))
+                self.assertRegex(r.stderr, r"\APort %s is taken by another program\. Try: python3 -m spark_os %s --port \d+\n\Z" % (port, " ".join(cmd)))
+
+    @unittest.skipIf(not os.getuid(), "an administrator can write anywhere")
+    def test_a_folder_that_cannot_be_written_is_one_line(self):
+        self.tmp.chmod(0o500)
+        self.addCleanup(self.tmp.chmod, 0o700)
+        r = self.cli("serve", "--port", str(a_port()))
+        self.assertEqual((r.returncode, r.stdout), (1, ""))
+        self.assertRegex(r.stderr, r"\ASpark OS can't use .*\n\Z")
 
     def test_demo_needs_nothing_and_leaves_nothing(self):
         port = a_port()

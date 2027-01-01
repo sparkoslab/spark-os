@@ -11,6 +11,7 @@ import sys
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 from spark_os import __version__, doctor, net, setup
 from spark_os import config as cfg
@@ -181,9 +182,10 @@ class Server(ThreadingHTTPServer):
 
 def listen(suite, port, verb="up"):
     """The page's server, or one plain sentence when the port is taken."""
+    me = "python3 -m spark_os" if Path(sys.argv[0]).name == "__main__.py" else "spark-os"      # the command may not be installed yet
     if port and net.port_taken(port):
-        raise Problem("Port %d is taken by another program. Try: spark-os %s --port %d" % (port, verb, net.free_port(port)))
+        raise Problem("Port %d is taken by another program. Try: %s %s --port %d" % (port, me, verb, net.free_port(port)))
     try:
         return Server(("127.0.0.1", port), handler(Shell(suite)))
     except OSError as e:
-        raise Problem("Can't use port %d (%s). Try: spark-os %s --port %d" % (port, e.strerror, verb, net.free_port(port))) from None
+        raise Problem("Can't use port %d (%s). Try: %s %s --port %d" % (port, e.strerror, me, verb, net.free_port(port))) from None

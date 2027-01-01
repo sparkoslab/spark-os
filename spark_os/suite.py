@@ -28,6 +28,8 @@ def registry(path=None):
 
 def command_of(pid):
     try:
+        if Path("/proc/self/cmdline").exists():                       # Linux, also where nobody installed ps
+            return Path("/proc/%d/cmdline" % int(pid)).read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
         return subprocess.run(["ps", "-ww", "-p", str(int(pid)), "-o", "command="], capture_output=True, text=True, timeout=5).stdout.strip()
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return ""

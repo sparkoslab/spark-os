@@ -133,9 +133,9 @@ def run(suite, port, start, verb):
         signal.signal(sig, lambda *_: stop.set())
     server = shell.listen(suite, port, verb)
     port = server.server_address[1]
+    suite.remember(port)                                         # before anything runs: a folder that can't be written ends here, in one line
+    threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        suite.remember(port)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
         for m in start:
             if stop.is_set():
                 break
