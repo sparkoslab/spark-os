@@ -1,6 +1,6 @@
 # Spark OS
 
-One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, a way into your home from outside, drawers that glow and labels for them, and AI agents you can talk to. It all runs on your own computer. No account, no cloud, no monthly fee.
+One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, a way into your home from outside, drawers that glow and labels for them, and AI agents you can talk to. It all runs on your own computer. No account and no monthly fee. Spark OS itself refuses internet addresses, and [every app that needs one is listed](#privacy).
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
 
@@ -15,6 +15,8 @@ python3 -m spark_os serve --demo
 ```
 
 Open <http://localhost:8330>. The apps in this demo are stand-ins, so you can press every button. Ctrl-C and it is all gone.
+
+If you'd use it, a star helps other people find it. If something breaks, [open an issue](https://github.com/sparkoslab/spark-os/issues).
 
 ## Install it
 
@@ -126,7 +128,15 @@ It is plain Python and plain JavaScript, with nothing to install and no build st
 ## Privacy
 
 - **0 external cloud calls** is a rule in the code, not a promise: every connection Spark OS makes goes through [`net.py`](spark_os/net.py), which refuses internet addresses. The one exception is git, which gets apps from GitHub when you press Install.
-- That covers Spark OS itself. **Orders** has to reach your mail server. **Eye** asks public weather, earthquake, aircraft and map services, but only the ones you switch on in its Setup. **Stream** asks only the addons you add. **VPN** asks only a name service you add. **Glow** and **Labels** get their 3D engine from PyPI, once, if you press the button for it. Every app's card says who it talks to.
+- That covers Spark OS itself. The apps differ, and every app's card says who it talks to:
+
+| Once installed | Apps |
+|---|---|
+| **Work offline.** They refuse internet addresses | Cams, Printer, Switch, Remote |
+| **Work offline, until you add or switch on something** | **Eye:** public weather, earthquake, aircraft and map feeds. **Stream:** addons. **Room, Voice, Cortex:** a cloud AI model. **Auto:** an AI model at an internet address. **GPS:** a route server at an internet address. **Home:** devices at an internet address |
+| **Work offline after one download** | **Glow, Labels:** the 3D engine, from PyPI, if you press the button. **Voice:** a Whisper model, if you fetch one |
+| **Need the internet** | **Orders:** your mail server. **VPN:** the tunnel from your phone to your home, and a name service if you add one |
+
 - The page answers only on this computer. It can't be opened from your phone yet. Some apps can be, on their own: see their guides.
 - Your settings, passwords included, are in `~/.spark-os/config.yaml` as plain text that only your user account can read. The page never shows a saved password. To keep the mail password out of the file, set `password_env` there.
 
