@@ -67,7 +67,7 @@ class Api(PageCase):
         later.info = {**later.info, "status": "upcoming"}
         for path, body, code in (("/api/app", "nope", 400), ("/api/app", "[]", 400), ("/api/app", {"id": "x", "do": "start"}, 400), ("/api/app", {"id": "spark-gps", "do": "explode"}, 400), ("/api/app", {"id": [], "do": "start"}, 400), ("/api/setup", {"card": {}}, 400),
                                  ("/api/app", {"id": "spark-voice", "do": "install"}, 409), ("/api/app", {"id": "spark-orders", "do": "start"}, 409), ("/api/setup", {"card": "x"}, 400), ("/api/setup", {"card": "ai", "values": 5}, 400),
-                                 ("/api/nothing", {}, 404), ("/api/app", "x" * 200_000, 413)):
+                                 ("/api/nothing", {}, 404), ("/api/app", "x" * 200_000, 413), ("/api/app", "x" * 900_000, 413)):
             with self.subTest(path=path, body=str(body)[:40]):
                 got, out = self.ask("POST", path, body)
                 self.assertEqual((got, bool(out["error"])), (code, True))

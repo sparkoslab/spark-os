@@ -125,13 +125,14 @@ def handler(shell):
             path = urllib.parse.urlsplit(self.path).path
             try:
                 if self.command == "POST":
+                    size = self.headers.get("Content-Length", "")
+                    raw = self.rfile.read(int(size)) if size.isdigit() and int(size) <= 1_000_000 else b""       # read it even if the answer is no: hanging up on unread bytes can lose the answer
                     if self.headers.get("X-Spark") != "1":
                         raise Bad(403, "missing X-Spark header")
-                    size = self.headers.get("Content-Length", "")
                     if not size.isdigit() or int(size) > 100_000:
                         raise Bad(413, "too big, or no length")
                     try:
-                        body = json.loads(self.rfile.read(int(size)) or b"{}")
+                        body = json.loads(raw or b"{}")
                     except ValueError:
                         raise Bad(400, "not JSON") from None
                     if not isinstance(body, dict):
