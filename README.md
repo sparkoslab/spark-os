@@ -1,5 +1,7 @@
 # Spark OS
 
+[![License: free for personal use](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue)](LICENSE) [![Commercial use: paid license](https://img.shields.io/badge/commercial_use-paid_license-orange)](COMMERCIAL_LICENSE.md)
+
 One command and one page for every [Spark OS Lab](https://sparkoslab.github.io) app: cameras, 3D printer, deliveries, maps, your car, your lights, a map of what happens around you, a remote for your computer, your own films and music, a way into your home from outside, drawers that glow and labels for them, and AI agents you can talk to. It all runs on your own computer. No account and no monthly fee. Spark OS itself refuses internet addresses, and [every app that needs one is listed](#privacy).
 
 ![The Spark OS page with its apps](docs/desktop.jpg)
@@ -168,4 +170,8 @@ python3 scripts/privacy_gate.py ~/my-project --words ~/my-private-words.txt
 
 ## License
 
-MIT, Copyright 2026 Spark OS Lab. Not made by or connected with Bambu Lab, Frigate or NVIDIA.
+**Free for personal use**: your home, your home lab, learning and hobby projects, under the [PolyForm Noncommercial License 1.0.0](LICENSE). **If you use it to make money, you need a paid license**: [what counts, and how to get one](COMMERCIAL_LICENSE.md).
+
+Everything up to commit [`4f76f84`](https://github.com/sparkoslab/spark-os/tree/4f76f84) came out under MIT, and those copies stay MIT.
+
+Not made by or connected with Bambu Lab, Frigate or NVIDIA.

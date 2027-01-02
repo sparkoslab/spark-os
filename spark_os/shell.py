@@ -123,7 +123,10 @@ def handler(shell):
             host = (self.headers.get("Host") or "").lower()
             if (host if host.endswith("]") else host.rsplit(":", 1)[0]) not in ("localhost", "127.0.0.1", "[::1]"):
                 return self.send(403, {"error": "Open it as http://localhost"})
-            path = urllib.parse.urlsplit(self.path).path
+            try:
+                path = urllib.parse.urlsplit(self.path).path
+            except ValueError:
+                return self.send(400, {"error": "bad address"})
             try:
                 if self.command == "POST":
                     size = self.headers.get("Content-Length", "")
@@ -134,7 +137,7 @@ def handler(shell):
                         raise Bad(413, "too big, or no length")
                     try:
                         body = json.loads(raw or b"{}")
-                    except ValueError:
+                    except (ValueError, RecursionError):
                         raise Bad(400, "not JSON") from None
                     if not isinstance(body, dict):
                         raise Bad(400, "expected a JSON object")
@@ -178,6 +181,10 @@ def handler(shell):
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 64
+
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], OSError):       # a cut line is everyday business, not worth a page of text
+            super().handle_error(request, client_address)
 
 
 def listen(suite, port, verb="up"):
