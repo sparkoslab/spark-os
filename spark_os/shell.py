@@ -21,6 +21,15 @@ WEB = HERE / "web"
 CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 
+def page_file(path):
+    """The file in the web folder, or None: outside it, not there, or a name no file can have (too long, or with a zero byte in it)."""
+    try:
+        f = (WEB / (path.lstrip("/") or "index.html")).resolve()
+        return f if f.is_relative_to(WEB) and f.is_file() else None
+    except (OSError, ValueError):
+        return None
+
+
 class Bad(Exception):
     def __init__(self, code, text):
         super().__init__(text)
@@ -146,8 +155,8 @@ def handler(shell):
                     return self.send(200, table[path](body))
                 if path in table:
                     return self.send(200, table[path]())
-                f = (WEB / (path.lstrip("/") or "index.html")).resolve()
-                if not f.is_relative_to(WEB) or not f.is_file():
+                f = page_file(path)
+                if not f:
                     raise Bad(404, "not found")
                 kind = {".js": "text/javascript", ".html": "text/html; charset=utf-8", ".svg": "image/svg+xml"}.get(f.suffix) or mimetypes.guess_type(f.name)[0] or "application/octet-stream"
                 return self.send(200, f.read_bytes(), kind)

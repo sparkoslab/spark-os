@@ -58,8 +58,9 @@ class Api(PageCase):
         self.assertEqual(self.ask("GET", "/api/state", Host="localhost.evil.example:80")[0], 403)
         self.assertEqual(self.ask("GET", "/api/state", Host="[::1]:80")[0], 200)
         self.assertEqual(self.ask("POST", "/api/finish", {}, X_Spark="0")[0], 403)
-        for path in ("/../cli.py", "/%2e%2e/cli.py", "/shots", "/nothing", "//etc/passwd"):
-            self.assertEqual(self.ask("GET", path)[0], 404, path)
+        for path in ("/../cli.py", "/%2e%2e/cli.py", "/shots", "/nothing", "//etc/passwd", "/%00", "/" + "a" * 300, "/" + "a/" * 3000):
+            self.assertEqual(self.ask("GET", path)[0], 404, path[:60])
+        self.assertEqual(self.ask("GET", "http://[x/", Host="localhost")[0], 400)
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 
     def test_bad_requests_get_an_answer(self):
