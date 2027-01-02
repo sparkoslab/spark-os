@@ -143,6 +143,8 @@ class Browser(PageCase):
             pg.click("#tabs [data-tab=setup]")
             pg.locator("#setup form[data-card=orders] .pill.ok").wait_for()
             pg.reload()
+            pg.locator("#setup form[data-card=orders]").wait_for()                # still on Setup
+            pg.click("#tabs [data-tab=apps]")
             pg.locator("[data-app=spark-gps]").wait_for()
             self.assertEqual(pg.locator("#guide[open]").count(), 0, "the guide opens once")
             b.close()

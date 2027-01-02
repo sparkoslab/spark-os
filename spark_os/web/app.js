@@ -48,7 +48,7 @@ function appCard(a) {
   if (a.state === "available") acts.push(b(`Install (${a.size_mb} MB)`, "install", "primary"));
   if (a.page && a.kind === "build") acts.push(el("a", { cls: "btn", href: a.page, target: "_blank", rel: "noopener" }, "Build guide"));
   const card = a.setup && S.cards.find(c => c.id === a.setup);
-  if (card && !card.done && ["running", "stopped"].includes(a.state)) acts.push(el("button", { on: { click: () => { show("setup"); $("setup").querySelector(`[data-card="${card.id}"]`).scrollIntoView({ block: "center" }); } } }, "Connect yours"));
+  if (card && !card.done && ["running", "stopped"].includes(a.state)) acts.push(el("button", { on: { click: () => { go("setup"); $("setup").querySelector(`[data-card="${card.id}"]`).scrollIntoView({ block: "center" }); } } }, "Connect yours"));
   return el("article", { cls: "glass card" + (a.state === "upcoming" ? " soon" : ""), data: { app: a.id, state: a.state } },
     SHOTS.includes(a.id) && el("div", { cls: "pic" }, el("img", { src: `shots/${a.id}.jpg`, alt: "", loading: "lazy" })),
     el("div", { cls: "in" },
@@ -114,7 +114,7 @@ async function examine() {
 const picks = new Set();
 function guide(to) {
   step = to;
-  const g = $("guide"), end = async () => { try { S = await call("api/finish", {}); } catch (e) { toast(e.message); } g.close(); show("apps"); refresh(); };
+  const g = $("guide"), end = async () => { try { S = await call("api/finish", {}); } catch (e) { toast(e.message); } g.close(); go("apps"); refresh(); };
   const pages = [
     () => ["Welcome. Here is your computer", health ? health.summary : "", checks()],
     () => ["Connect your things", "Skip whatever you don't have. Every app also works with made-up data.", el("div", { cls: "setup" }, S.cards.filter(c => c.fields.length).map(setupCard))],
@@ -149,11 +149,14 @@ function show(name) {
   if (name === "setup") drawSetup($("setup"));
   if (name === "computer") drawComputer($("computer"));
 }
-$("tabs").addEventListener("click", e => { const t = e.target.closest("button"); if (t) show(t.dataset.tab); });
+const here = () => ["setup", "computer"].find(t => "#" + t === location.hash) || "apps";      // each tab has its own address, so Back and a refresh work
+function go(name) { if (name !== here()) history.pushState(null, "", "#" + name); show(name); }
+$("tabs").addEventListener("click", e => { const t = e.target.closest("button"); if (t) go(t.dataset.tab); });
+addEventListener("popstate", () => { if (S) show(here()); });
 $("cloud").addEventListener("click", () => { const box = $("cloudbox"); box.hidden = !box.hidden; $("cloud").setAttribute("aria-expanded", !box.hidden); });
 $("guide").addEventListener("cancel", e => { e.preventDefault(); $("guide").querySelector(".foot button").click(); });
 
 await refresh();
-if (S) { show("apps"); if (S.first_run && !asked) { asked = true; guide(0); } }
+if (S) { show(here()); if (S.first_run && !asked) { asked = true; guide(0); } }
 examine();
 setInterval(() => { if (!document.hidden) refresh(); }, 2500);
